@@ -1,0 +1,38 @@
+{
+  "name": "@hasslefree/dev-inspector",
+  "version": "1.0.0",
+  "description": "Standalone UI element inspector for development - hover, pick, and copy exact source locations",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./styles": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc && cp src/styles.css dist/",
+    "dev": "tsc --watch"
+  },
+  "keywords": [
+    "dev-tools",
+    "inspector",
+    "ui-picker",
+    "development"
+  ],
+  "author": "Hasslefree",
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "react": "^16.8.0 || ^17.0.0 || ^18.0.0",
+    "react-dom": "^16.8.0 || ^17.0.0 || ^18.0.0"
+  },
+  "peerDependenciesOptional": true
+}

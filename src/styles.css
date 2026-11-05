@@ -1,0 +1,183 @@
+/* Dev Inspector Banner */
+.dev-inspector-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 32px;
+  background: #2d3748;
+  border-bottom: 2px solid #ecc94b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  z-index: 2147483647;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #e2e8f0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.dev-inspector-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.dev-inspector-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ecc94b;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.dev-inspector-host {
+  color: #cbd5e0;
+  font-size: 12px;
+  font-family: "Monaco", "Menlo", monospace;
+}
+
+/* Toggle Button */
+.dev-inspector-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #4a5568;
+  color: #e2e8f0;
+  border: 1px solid #718096;
+  border-radius: 4px;
+  padding: 4px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dev-inspector-toggle:hover {
+  background: #5a6780;
+  border-color: #8b96a8;
+}
+
+.dev-inspector-toggle.on {
+  background: #48bb78;
+  border-color: #38a169;
+  color: #fff;
+}
+
+.dev-inspector-toggle.on:hover {
+  background: #38a169;
+}
+
+.dev-inspector-switch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  background: currentColor;
+  border-radius: 2px;
+  opacity: 0.7;
+}
+
+/* Highlight Box */
+.dev-inspector-box {
+  position: fixed;
+  border: 2px solid #48bb78;
+  background: rgba(72, 187, 120, 0.1);
+  pointer-events: none;
+  z-index: 2147483646;
+  display: none;
+  box-shadow: inset 0 0 0 1px rgba(72, 187, 120, 0.2);
+}
+
+.dev-inspector-on .dev-inspector-box {
+  animation: pulse-border 0.3s ease-out;
+}
+
+@keyframes pulse-border {
+  0% {
+    border-width: 3px;
+  }
+  100% {
+    border-width: 2px;
+  }
+}
+
+/* Inspector Label */
+.dev-inspector-label {
+  position: fixed;
+  background: #2d3748;
+  color: #e2e8f0;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-family: "Monaco", "Menlo", monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 80vw;
+  z-index: 2147483646;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid #4a5568;
+  pointer-events: none;
+}
+
+/* Toast Notification */
+.dev-inspector-toast {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: #48bb78;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: "Monaco", "Menlo", monospace;
+  z-index: 2147483645;
+  animation: toast-in 0.3s ease-out, toast-out 0.3s ease-out 1.9s;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Adjust page padding when inspector is visible */
+html.has-dev-inspector {
+  padding-top: 32px;
+}
+
+html.has-dev-inspector body {
+  margin-top: 0;
+}
