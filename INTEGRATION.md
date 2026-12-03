@@ -13,7 +13,7 @@ cd growth-engine
 npm install @hasslefree/dev-inspector
 
 # Option B: Local monorepo reference (अभी के लिए)
-npm install ../extensions/dev-inspector
+mkdir -p src/dev-inspector && cp ../extensions/dev-inspector/skill/dev-inspector/assets/* src/dev-inspector/
 ```
 
 फिर `growth-engine/web/src/App.tsx` में:
@@ -46,50 +46,12 @@ rm growth-engine/web/src/lib/DebugNames.tsx
 
 ```bash
 cd b2c_website
-npm install ../extensions/dev-inspector
+mkdir -p src/dev-inspector && cp ../extensions/dev-inspector/skill/dev-inspector/assets/* src/dev-inspector/
 ```
 
 ### Step 2: Add Vite Plugin for data-src
 
-`b2c_website/vite.config.ts` को update करो:
-
-```ts
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import path from "path";
-import fs from "fs";
-
-const addDataSrcPlugin = {
-  name: "add-data-src-attributes",
-  transform(code, id) {
-    // Sirf src folder ke JSX/TSX files
-    if (!id.includes("src/") || !/\.(jsx?|tsx?)$/.test(id)) return;
-    
-    // Production mein disable
-    if (process.env.NODE_ENV === "production") return;
-    
-    const relativePath = path.relative(process.cwd(), id);
-    const lines = code.split("\n");
-    const transformed = lines
-      .map((line, idx) => {
-        // JSX opening tags को target करो
-        const match = line.match(/(<[A-Za-z][A-Za-z0-9]*[^>]*)(>)/);
-        if (match && !line.includes("data-src") && !line.includes("//")) {
-          return line.replace(match[0], `${match[1]} data-src="${relativePath}:${idx + 1}"${match[2]}`);
-        }
-        return line;
-      })
-      .join("\n");
-    
-    return { code: transformed };
-  },
-};
-
-export default defineConfig({
-  plugins: [react(), addDataSrcPlugin],
-  // ... rest of config
-});
-```
+README ke **Data Attributes Setup** section wala `srcTagPlugin` use karo (dev-only Babel plugin). Purana regex plugin `=>` wali lines tod deta tha.
 
 ### Step 3: Add to Root Component
 

@@ -14,13 +14,19 @@ Ek lightweight, **localhost-only** development tool jo UI elements ko inspect ka
 
 ## Installation
 
-```bash
-npm install @hasslefree/dev-inspector
-```
+> ⚠️ `@hasslefree/dev-inspector` npm pe published nahi hai, aur `npm run build` abhi `exports` wali `dist/index.mjs` nahi banata. Isliye source copy karna hi sabse reliable tareeka hai.
 
-Or locally (monorepo):
+**Option A — Claude Code skill (easiest):** skill install karo (neeche "Claude Code skill" section), phir Claude ko bolo *"dev inspector lagao"*. Wo files copy karke banner + Vite plugin khud laga dega.
+
+**Option B — manual copy:**
 ```bash
-npm install ../extensions/dev-inspector
+mkdir -p <app>/src/dev-inspector
+cp skill/dev-inspector/assets/* <app>/src/dev-inspector/
+```
+Phir imports `@hasslefree/dev-inspector` ki jagah `./dev-inspector/...` se karo:
+```tsx
+import DevInspectorBanner from "./dev-inspector/DevInspectorBanner";
+import "./dev-inspector/styles.css";
 ```
 
 ## Usage
@@ -92,43 +98,24 @@ document.querySelector(".dev-inspector-toggle").addEventListener("click", () => 
 
 Inspector को काम करने के लिए, अपने JSX/HTML elements पर `data-src` attribute add करना होगा:
 
-**Vite के साथ (Recommended):**
+**Vite + `@vitejs/plugin-react` ke saath (Recommended):**
 
-अपने `vite.config.ts` में add करो:
+`skill/dev-inspector/assets/vite-src-tags.ts` ek Babel plugin hai jo har lowercase JSX element (`div`, `span`, …) pe `data-src="path:line"` lagata hai. Sirf dev server (`serve`) mein chalta hai — prod build mein source paths kabhi nahi jaate.
 
 ```ts
+// vite.config.ts
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import fs from "fs";
-import path from "path";
+import { srcTagPlugin } from "./src/dev-inspector/vite-src-tags";
 
-export default defineConfig({
-  plugins: [
-    react(),
-    {
-      name: "add-data-src",
-      transform(code, id) {
-        if (!id.includes("src/") || !/\.(jsx?|tsx?)$/.test(id)) return;
-        
-        const relativePath = path.relative(process.cwd(), id);
-        const lines = code.split("\n");
-        
-        // JSX elements में data-src add करो
-        const transformed = lines
-          .map((line, idx) => {
-            if (/<[A-Z]|<div|<span|<button|<p|<section/.test(line) && !line.includes("data-src")) {
-              return line.replace(/>/, ` data-src="${relativePath}:${idx + 1}">`);
-            }
-            return line;
-          })
-          .join("\n");
-        
-        return { code: transformed };
-      },
-    },
-  ],
-});
+export default defineConfig(({ command }) => ({
+  plugins: [react(command === "serve" ? { babel: { plugins: [srcTagPlugin] } } : {})],
+}));
 ```
+
+- `@vitejs/plugin-react-swc` pe ye Babel plugin nahi chalta — dev ke liye `plugin-react` use karo.
+- Browser tsconfig `node:path` pe complain kare to `vite-src-tags.ts` ko `vite.config.ts` ke paas rakh do.
+- Purana line-by-line regex plugin use mat karo: wo `=>` wali lines tod deta tha.
 
 **Manually (कम आदर्श):**
 
@@ -192,10 +179,7 @@ INSPECTOR_EVENT: "dev-inspector:toggled"
 
 ### growth-engine (पहले से मौजूद)
 
-```bash
-# Pehle se installed है, bhaad mein import करो
-import { DevInspectorBanner } from "@hasslefree/dev-inspector";
-```
+Apna copy `web/src/lib/DebugNames.tsx` + `web/vite.config.ts` mein `srcTagPlugin` — wahi isi plugin ka original hai.
 
 ### b2c_website (React 17)
 
