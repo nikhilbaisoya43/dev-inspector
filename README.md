@@ -254,3 +254,13 @@ npm run dev    # Watch mode
 ## License
 
 MIT
+
+## Claude Code skill
+
+`skill/dev-inspector/` is a Claude Code skill: it adds the inspector to a project (copies `assets/` + a dev-only Babel `data-src` plugin) and opens code from a pasted locator.
+
+```bash
+cp -R skill/dev-inspector ~/.claude/skills/
+```
+
+`skill/dev-inspector/assets/` holds copies of `src/DebugNames.ts`, `src/DevInspectorBanner.tsx` and `src/styles.css` — update them when `src/` changes.
